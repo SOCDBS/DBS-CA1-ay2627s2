@@ -12,7 +12,7 @@ form.addEventListener("submit", (event) => {
     return
   }
   let data = {
-    id: id,
+    pid: id,
     rating: rating,
     text: text
   }
@@ -42,11 +42,11 @@ async function getReviewable() {
   try {
     const res = await fetch("/api/reviews/create/eligible", {
       method: "GET",
-      headers: { Authorization: `Bearer ${token}` },
+      headers: { Authorization: `Bearer ${token}` }
     });
     const data = await res.json();
     if (data.success) {
-      allProducts = data.products;
+      allProducts = data.eligible;
       loadList(allProducts);
     } else {
       showError(data.message);
