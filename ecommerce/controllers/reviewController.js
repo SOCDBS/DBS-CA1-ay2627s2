@@ -37,3 +37,28 @@ const userReviews = async (req, res) => {
     res.status(500).json({success:false, message:"server error"})
   }
 }
+
+const deleteReview = async (req, res) => {
+  try {
+    //i think we have the database check for validity since thats more what this project is about
+    let data = {
+      user: req.user,
+      revId: req.body.reviewId
+    }
+    const deleteReview = await reviewModel.deleteReview(data)
+    res.status(200).json({success:true, deleteReview})
+  } catch (err) {
+    res.status(500).json({success:false, message:"server error"})
+  }
+}
+
+const canEdit = async (req, res, next) => {
+  //so all we need to do here is get the list of all reviews where the user who created it is our user which is an easy peasy task
+  let data = req.user
+  const canEdit = await reviewModel.canEdit(data)
+  if (canEdit.reviews.includes(req.user)) {
+    next()
+  } else {
+    res.status(403).json({success:false, message:"you do not have permission to change this review"})
+  }
+}
