@@ -245,7 +245,6 @@ DELETE /api/review/delete/:id
 GET    /api/review/retrieve/all
 GET    /api/review/retrieve/:id
 GET    /api/review/product/:productId
-GET    /api/review/check-eligibility/:productId
 ```
 
 ### Comment Endpoints
@@ -271,20 +270,20 @@ GET /api/dashboard/trends
 GET /api/dashboard/status-distribution
 ```
 
-## Database Functions
+## Database Procedures and Functions
 
-### Review Functions
-- `create_review(member_id, product_id, rating, review_text)`
-- `update_review(review_id, member_id, rating, review_text)`
-- `delete_review(review_id, member_id)`
+### Review Procedures and Functions
+- `create_review(member_id, product_id, rating, review_text)` procedure
+- `update_review(review_id, member_id, rating, review_text)` procedure
+- `delete_review(review_id, member_id)` procedure
 - `get_reviews(member_id)`
 - `get_reviews_by_product(product_id)`
 
-### Comment Functions
-- `create_comment(review_id, member_id, comment_text, parent_comment_id)`
+### Comment Procedures and Functions
+- `create_comment(review_id, member_id, comment_text, parent_comment_id)` procedure
 - `get_comments(review_id)` - Returns hierarchical structure using recursive CTE
 - `get_comments_flat(review_id)` - Returns flat list
-- `delete_comment(comment_id, member_id)`
+- `delete_comment(comment_id, member_id)` procedure
 - `get_comment_count_by_review(review_id)`
 
 ### Dashboard Functions
@@ -455,7 +454,7 @@ ecommerce/
 ├── CreateDbTable.sql           # Initial schema
 ├── SeedData.sql               # Sample data
 ├── ReviewAndCommentTables.sql  # Review/Comment tables
-├── functions_&_stored_procedures.sql  # All functions
+├── functions_&_stored_procedures.sql  # Review/comment procedures and SQL functions
 ├── app.js                      # Express app entry point
 ├── package.json               # Dependencies
 └── .env                       # Environment variables

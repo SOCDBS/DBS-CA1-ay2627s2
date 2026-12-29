@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Update Review – HydroMax Shop</title>
+  <link rel="stylesheet" href="/review/update/style.css"/>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-icon">💧</span>
+      <span>HydroMax Shop</span>
+    </div>
+    <div class="nav-links">
+      <span class="nav-welcome">Welcome, <strong id="navUsername">User</strong></span>
+      <a href="/product/retrieve" class="nav-link">Products</a>
+      <a href="/review/retrieve/all" class="nav-link">My Reviews</a>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-header-inner">
+      <h1>✏️ Update Review</h1>
+      <p>Edit your product review</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <div class="form-container">
+      
+      <!-- Product Info Card -->
+      <div class="product-info-card">
+        <div class="product-info-icon">🍶</div>
+        <div class="product-info-text">
+          <h3 id="productName">Loading review...</h3>
+          <p>Update your review for this product</p>
+        </div>
+      </div>
+
+      <!-- Message -->
+      <div id="message" class="message" style="display:none;"></div>
+
+      <!-- Update Form -->
+      <form id="updateReviewForm" class="review-form">
+        
+        <input type="hidden" id="reviewId" />
+
+        <!-- Rating Section -->
+        <div class="form-section">
+          <label class="form-label">Rating <span class="required">*</span></label>
+          <p class="form-hint">Click on the stars to update your rating</p>
+          <div class="star-rating">
+            <span class="star" data-value="1">☆</span>
+            <span class="star" data-value="2">☆</span>
+            <span class="star" data-value="3">☆</span>
+            <span class="star" data-value="4">☆</span>
+            <span class="star" data-value="5">☆</span>
+          </div>
+          <input type="hidden" id="rating" name="rating" value="0" />
+          <p class="rating-text" id="ratingText">No rating selected</p>
+        </div>
+
+        <!-- Review Text Section -->
+        <div class="form-section">
+          <label class="form-label" for="reviewText">Review Text <span class="optional">(Optional)</span></label>
+          <p class="form-hint">Update your thoughts about this product</p>
+          <textarea 
+            id="reviewText" 
+            name="reviewText" 
+            rows="6"
+            placeholder="Share your thoughts about the quality, durability, design, or any other aspects..."
+            class="form-textarea"
+          ></textarea>
+          <p class="char-count"><span id="charCount">0</span> characters</p>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" onclick="window.location.href='/review/retrieve/all'">
+            Cancel
+          </button>
+          <button type="submit" class="btn-primary">
+            Update Review
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 HydroMax Shop · ST0525 Database Systems CA1</p>
+  </footer>
+
+  <script src="/review/update/script.js"></script>
+</body>
+</html>
