@@ -19,18 +19,6 @@ form.addEventListener("submit", (event) => {
   submitReview(data)
 })
 
-
-
-
-
-
-
-
-
-
-
-
-
 // TODO: Implement the necessary code for create review functionality
 function callFirst() {
   getReviewable()

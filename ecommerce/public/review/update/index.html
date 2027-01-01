@@ -25,6 +25,60 @@
           </div>
         </div>
         <div class="main-content">
+            <form name="editForm" id="editForm">
+                <div class="row">
+                    <div class="col-4 p-3">
+                        <div class="card h-100">
+                            <div class="card-header">
+                                <h2>enter a review ID</h2>
+                            </div>
+                            <div class="card-body">
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-4 p-3">
+                        <div class="card h-100">
+                            <div class="card-header">
+                                <h2>select a rating</h2>
+                            </div>
+                            <div class="card-body">
+                                <label for="rangeStars" class="form-label">Rating (stars)</label>
+                                <div class="form-range">
+                                  <input type="range" class="form-range-input" min="1" max="5" step="1" value="3" list="rangeTicksList" id="rangeStars">
+                                </div>
+                                <datalist id="rangeTicksList">
+                                  <option value="1" label="least satisfied"></option>
+                                  <option value="2"></option>
+                                  <option value="3"></option>
+                                  <option value="4"></option>
+                                  <option value="5" label="most satisfied"></option>
+                                </datalist>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-4 p-3">
+                        <div class="card h-100">
+                            <div class="card-header">
+                               <h2>Edit review text</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-field">
+                                    <textarea class="form-control" id="reviewCont" rows="10"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="d-grid gap-2 col-6">
+                        <button type="reset" class="btn-solid theme-danger" id="clearForm">Clear form</button>
+                    </div>
+                    <div class="d-grid gap-2 col-6">
+                        <button type="submit" class="btn-solid theme-success" id="submit">Submit review</button>
+                    </div>
+                </div>
+            </form>
         </div>
         <footer class="footer">
           <p>© 2025 HydroMax Shop · ST0525 Database Systems CA1</p>

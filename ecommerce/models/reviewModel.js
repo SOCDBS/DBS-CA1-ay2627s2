@@ -11,3 +11,12 @@ const deleteReview = async (data) => {
   return res.rows
 }
 
+const checkEditable = async (data) => {
+  const res = await query("select * from check_editable ($1)", data)
+  return res.rows
+}
+
+const createReview = async (data) => {
+  const res = await query("select * from create_review ($1,$2,$3,$4)", [data.pid,data.rating,data.text,data.uid])
+  return res.rows
+}
