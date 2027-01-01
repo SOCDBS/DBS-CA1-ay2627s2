@@ -5,18 +5,23 @@ const getEligible = async (id) =>{
   return result.rows
 }
 
+const createReview = async (data) => {
+  const res = await query("CALL create_review ($1,$2,$3,$4)", [data.pid, data.rating, data.text, data.uid])
+  console.log(res)
+  return res
+}
+
+const userReviews = async (data) => {
+  const res = await query("select * from get_reviews", [data])
+  return res.rows
+}
 
 const deleteReview = async (data) => {
-  const res = await query("select * from delete_review ($1,$2)", [data.user, data.reviewId])
+  const res = await query("CALL delete_review ($1,$2)", [data.user, data.reviewId])
   return res.rows
 }
 
-const checkEditable = async (data) => {
-  const res = await query("select * from check_editable ($1)", data)
-  return res.rows
-}
-
-const createReview = async (data) => {
-  const res = await query("select * from create_review ($1,$2,$3,$4)", [data.pid,data.rating,data.text,data.uid])
+const updateReview = async (data) => {
+  const res = await query("CALL update_review ($1, $2, $3)", [data.revId, data.rating, data.text, data.user])
   return res.rows
 }

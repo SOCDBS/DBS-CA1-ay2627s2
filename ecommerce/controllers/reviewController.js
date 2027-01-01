@@ -52,27 +52,18 @@ const deleteReview = async (req, res) => {
   }
 }
 
-const canEdit = async (req, res, next) => {
-  //so all we need to do here is get the list of all reviews where the user who created it is our user which is an easy peasy task
-  let data = req.user
-  const canEdit = await reviewModel.checkEditable(data)
-  if (canEdit.includes(req.user)) {
-    next()
-  } else {
-    res.status(403).json({success:false, message:"you do not have permission to change this review"})
+const updateReview = async (req, res) => {
+  try {
+    let data = {
+      revId: req.body.revid,
+      rating: req.body.rating,
+      text: req.body.text
+    }
+    const updateReview = await reviewModel.updateReview(data)
+    res.status(200).json({success:true})
+  } catch (err) {
+    res.status(500).json({success:false, message:"problem editing review"})
   }
 }
 
-const canReview = async (req,res,next) => {
-  let data = {
-    pid: req.body.pid,
-    uid: req.user
-  }
-  const canReview = await reviewModel.getEligible(data.uid)
-  if (canReview.includes(data.uid)) {
-    next()
-  } else {
-    res.status(403).json({success:false, message:"Cannot review this productd"})
-  }
-}
-
+module.exports = { getEligible, createReview, userReviews, deleteReview, updateReview };

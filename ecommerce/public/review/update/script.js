@@ -14,10 +14,6 @@ form.addEventListener("submit", (event) => {
   const id = document.getElementById("reviewSelect").value
   const rating = document.getElementById("rangeStars").value
   const text = document.getElementById("reviewCont").value.trim()
-  if (!id || !rating || !text) {
-    alert("please complete all sections of the review before submitting")
-    return
-  }
   let data = {
     revid: id,
     rating: rating,
@@ -26,12 +22,13 @@ form.addEventListener("submit", (event) => {
   editReview(data)
 })
 
-async function editReview() {
+async function editReview(body) {
   const token = localStorage.getItem(token)
   try {
     const res = await fetch("/api/reviews/update", {
       method: "POST",
-      headers: { Authorization: `Bearer ${token}` }
+      headers: { Authorization: `Bearer ${token}` },
+      body:JSON.stringify(body)
     });
     const data = await res.json();
     if (data.success) {

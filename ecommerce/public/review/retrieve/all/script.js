@@ -13,7 +13,7 @@ async function getReviews() {
     })
     const res = await req.json()
     if (res.success) {
-      loadReviews(res.reviews)
+      loadReviews(res.rows)
     } else {
       showError(res.message)
     }

@@ -5,13 +5,7 @@ function callFirst() {
   //truly the pinnacle of complexity watch out MIT here i come
 }
 
-function deleteReview() {
-  //so firstly we wanna make sure that the input is actually a number
-  const reviewId = document.getElementById("idInput").value
-  if (isNaN(reviewId) || reviewId <= 0) {
-    alert("review ID must be a positive whole number")
-    return
-  }
+function deleteReview() {const reviewId = document.getElementById("idInput").value
   //ok so now that we know its a number (reverify in backend) we send through the request
   deleteReview({reviewId: reviewId})
 }
