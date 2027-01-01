@@ -8,7 +8,7 @@ const getAllProducts = async (req, res) => {
     console.error(err);
     res.status(500).json({ success: false, message: "Server error." });
   }
-};
+}
 
 const getProductById = async (req, res) => {
   try {
