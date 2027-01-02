@@ -13,8 +13,9 @@ const getProductById = async (id) => {
 const getProductWithReviews = async (id) => {
   const product = await query("SELECT * FROM public.product WHERE id = $1", [id]);
   const reviews = await query(
-    `SELECT r.id, r.rating, r.review_text, r.updated_at,
-            m.username AS member_username
+    `SELECT r.id AS "reviewId", r.member_id AS "memberId",
+            r.rating, r.review_text AS "reviewText", r.updated_at AS "updatedAt",
+            m.username AS "memberUsername"
      FROM public.review r
      JOIN public.member m ON r.member_id = m.id
      WHERE r.product_id = $1
