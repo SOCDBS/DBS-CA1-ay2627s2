@@ -3,7 +3,7 @@ create table public.reviews(
 id serial PRIMARY KEY,
 rating int not null,
 cont varchar(500) not null,
-last_updated time default now() not null,
+last_updated timestamp default now() not null,
 prod_id int not null,
 usr_id int not null,
 constraint fk_prod_review FOREIGN key (prod_id) references public.product(id)

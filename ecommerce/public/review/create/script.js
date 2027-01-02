@@ -26,13 +26,14 @@ function callFirst() {
 
 async function getReviewable() {
   //so we wanna send an async request to the backend for a list of all the product names which our dear user can review
-  const token = localStorage.getItem(token)
+  const token = localStorage.getItem("token")
   try {
     const res = await fetch("/api/reviews/create/eligible", {
       method: "GET",
       headers: { Authorization: `Bearer ${token}` }
     });
     const data = await res.json();
+    console.log(data)
     if (data.success) {
       allProducts = data.eligible;
       loadList(allProducts);
@@ -64,7 +65,7 @@ async function loadList(list) {
     </div>
   `
 //and then we need to add each individual element from the returned list so that we can have them all in the select
-  list.forEach(e, (e) => {
+  list.forEach((e) => {
     document.getElementById("productSelect").innerHTML += `
     <option value="${e.id}">${e.name}</option>
     `
@@ -73,13 +74,19 @@ async function loadList(list) {
 }
 
 async function submitReview(content) {
-  const token = localStorage.getItem(token)
+  let pid = content.pid
+  let rating = content.rating
+  let text = content.text
+  const token = localStorage.getItem('token')
   try {
-    const res = await fetch("api/reviews/create", {
+    const res = await fetch("/api/reviews/create", {
       method: "POST",
-      headers: { Authorization: `Bearer ${token}` },
-      body:JSON.stringify(content)
-    })
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({pid, rating, text}),
+    });
     const data = await res.json()
     if (data.success) {
       alert("review created successfully")

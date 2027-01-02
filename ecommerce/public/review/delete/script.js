@@ -5,18 +5,17 @@ function callFirst() {
   //truly the pinnacle of complexity watch out MIT here i come
 }
 
-function deleteReview() {const reviewId = document.getElementById("idInput").value
-  //ok so now that we know its a number (reverify in backend) we send through the request
-  deleteReview({reviewId: reviewId})
-}
-
-async function deleteReview(content) {
-  const token = localStorage.getItem(token)
+async function deleteReview() {
+  const token = localStorage.getItem('token')
+  const reviewId = document.getElementById("idInput").value
   try {
-    const req = await fetch("api/reviews/delete", {
+    const req = await fetch("/api/reviews/delete", {
       method: "POST",
-      headers: { Authorization: `Bearer ${token}` },
-      body:JSON.stringify(content)
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json"
+      },
+      body:JSON.stringify({reviewId})
     })
     const res = await req.json()
     if (res.success) {

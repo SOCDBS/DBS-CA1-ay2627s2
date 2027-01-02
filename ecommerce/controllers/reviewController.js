@@ -15,7 +15,7 @@ const createReview = async (req, res) => {
   try {
     //alright so we need to get a couple different things here fisrtly we get the data for the review itself and then we
     let data = req.body
-    data.uid = req.user
+    data.uid = req.user.id
     //alright so now we have both of these we need to send them to the db thats literally it lol
     const create = await reviewModel.createReview(data)
     res.status(201).json({success:true})
@@ -29,7 +29,7 @@ const createReview = async (req, res) => {
 const userReviews = async (req, res) => {
   try {
     //so we want the reviews only for the logged in user which makes this easier
-    let data = req.user
+    let data = req.user.id
     const reviews = await reviewModel.userReviews(data)
     res.status(200).json({success:true, reviews})
   } catch (err) {
@@ -42,7 +42,7 @@ const deleteReview = async (req, res) => {
   try {
     //i think we have the database check for validity since thats more what this project is about
     let data = {
-      user: req.user,
+      user: req.user.id,
       revId: req.body.reviewId
     }
     const deleteReview = await reviewModel.deleteReview(data)
@@ -57,9 +57,12 @@ const updateReview = async (req, res) => {
     let data = {
       revId: req.body.revid,
       rating: req.body.rating,
-      text: req.body.text
+      text: req.body.text,
+      user: req.user.id
     }
+    console.log('update review', data)
     const updateReview = await reviewModel.updateReview(data)
+    console.log(updateReview)
     res.status(200).json({success:true})
   } catch (err) {
     res.status(500).json({success:false, message:"problem editing review"})
